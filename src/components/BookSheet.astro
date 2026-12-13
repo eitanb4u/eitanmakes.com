@@ -1,0 +1,51 @@
+---
+/**
+ * "Book a call" sheet: the live calendar from the Booking app, right on the page.
+ * The calendar's code (embed.js) only loads when someone reaches for a Book button.
+ */
+import Icon from './Icon.astro';
+import { site, type Lang } from '../data/site';
+import { dict } from '../data/i18n';
+import { bookMailto } from '../data/links';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const b = dict[lang].booking;
+const url = site.bookingUrl;
+---
+
+{url && (
+  <dialog
+    class="sheet book-sheet"
+    aria-label={b.title}
+    data-book-sheet
+    data-api={url}
+    data-lang={lang}
+    data-photo={site.avatarSmall}
+  >
+    <div class="sheet-card book-card">
+      <button class="icon-btn sheet-close" type="button" data-book-close aria-label={b.close}>
+        <Icon name="close" size={18} />
+      </button>
+      <div class="book-slot" data-book-slot>
+        <div class="book-wait" aria-hidden="true">
+          <span class="book-spin"></span>
+        </div>
+      </div>
+      <p class="book-foot" data-book-foot>
+        {b.preferEmail} <a class="ltr" href={bookMailto(lang)}>{site.email}</a>
+      </p>
+      <div class="book-fail" data-book-fail hidden>
+        <Icon name="calendar" size={28} />
+        <p>{b.loadFailed}</p>
+        <a class="btn btn-blue" href={`${url}/?lang=${lang}`} target="_blank" rel="noopener noreferrer">
+          {b.openPage}
+          <Icon name="arrow-right" size={16} class="flip-rtl" />
+        </a>
+        <a class="book-mail" href={bookMailto(lang)}>{b.orEmail}</a>
+      </div>
+    </div>
+  </dialog>
+)}

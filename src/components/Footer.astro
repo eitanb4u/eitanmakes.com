@@ -1,0 +1,44 @@
+---
+import Icon from './Icon.astro';
+import type { Lang } from '../data/site';
+import { dict } from '../data/i18n';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const d = dict[lang];
+const mats = [
+  { id: 'green', color: '#2d6b4d' },
+  { id: 'graphite', color: '#2a2c30' },
+  { id: 'blue', color: '#1f4e86' },
+  { id: 'clay', color: '#a9553a' },
+] as const;
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div>
+      <p class="footer-name">© <span class="ltr">{year}</span> {d.name}</p>
+      <p class="footer-built">{d.footer.built}</p>
+    </div>
+
+    <div class="mats" role="group" aria-label={d.footer.mat}>
+      <span>{d.footer.mat}</span>
+      {mats.map((m) => (
+        <button
+          class="mat-swatch"
+          type="button"
+          style={`--sw:${m.color}`}
+          data-mat-set={m.id}
+          aria-label={d.mats[m.id]}
+          aria-pressed={m.id === 'green' ? 'true' : 'false'}
+        ></button>
+      ))}
+    </div>
+
+    <div class="footer-end">
+      <span><span class="kbd ltr" data-mod-k>⌘K</span> {d.footer.shortcuts}</span>
+      <a class="footer-top" href="#top"><Icon name="arrow-up" size={16} /> {d.footer.top}</a>
+    </div>
+  </div>
+</footer>

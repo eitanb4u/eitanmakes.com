@@ -1,0 +1,134 @@
+---
+import Icon from './Icon.astro';
+import ProjectVisual from './ProjectVisual.astro';
+import { site, type Lang } from '../data/site';
+import { dict } from '../data/i18n';
+import { projects } from '../data/projects';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const d = dict[lang];
+const w = d.work;
+
+const kinds = ['all', 'web', 'desktop', 'mobile', 'hardware'] as const;
+const usedKinds = kinds.filter((k) => k === 'all' || projects.some((p) => p.kind === k));
+---
+
+<section class="section" id="work" aria-labelledby="work-title">
+  <p class="section-tag"><b>02</b> {w.eyebrow}</p>
+  <div class="panel">
+    <header class="work-head">
+      <div data-reveal>
+        <h2 class="h2" id="work-title">{w.title}</h2>
+        <p class="sub">{w.subtitle}</p>
+      </div>
+      <div class="segmented" role="group" aria-label={w.filterLabel} data-filters data-reveal style="--d:2">
+        <span class="seg-thumb" data-seg-thumb aria-hidden="true"></span>
+        {usedKinds.map((k) => (
+          <button class="seg-btn" type="button" data-filter={k} aria-pressed={k === 'all' ? 'true' : 'false'}>
+            {w.filters[k]}
+          </button>
+        ))}
+      </div>
+    </header>
+
+    <div class="work-grid" data-work-grid>
+      {projects.map((p, i) => (
+        <article
+          class="work-card"
+          data-kind={p.kind}
+          data-featured={p.featured ? '' : undefined}
+          data-tilt
+          data-reveal
+          style={`--accent:${p.accent};--d:${i}`}
+        >
+          <button
+            class="work-hit"
+            type="button"
+            data-open-project={p.slug}
+            aria-haspopup="dialog"
+            aria-label={`${w.open}: ${p.name}`}
+          ></button>
+          <span class="glare" aria-hidden="true"></span>
+          <div class="work-visual">
+            <ProjectVisual visual={p.visual} uid={`card-${p.slug}`} />
+          </div>
+          <div class="work-info">
+            <div class="work-row">
+              <h3 class="work-name ltr">{p.name}</h3>
+              <span class:list={['status-badge', `status-${p.status}`]}>{w.status[p.status]}</span>
+            </div>
+            <p class="work-tagline">{p.tagline[lang]}</p>
+            {p.featured && <p class="work-desc">{p.description[lang]}</p>}
+            <div class="work-meta">
+              <span>{w.filters[p.kind]} · <span class="ltr">{p.year}</span></span>
+              <span class="work-open">{w.open} <Icon name="arrow-right" size={15} class="flip-rtl" /></span>
+            </div>
+          </div>
+        </article>
+      ))}
+      <p class="work-more" data-reveal>
+        {w.more}
+        <a class="work-gh" href={site.github.url} target="_blank" rel="noopener noreferrer">
+          <Icon name="github" size={15} /> {w.allCode} <Icon name="arrow-up-right" size={13} class="flip-rtl" />
+        </a>
+      </p>
+    </div>
+  </div>
+</section>
+
+{projects.map((p) => (
+  <dialog class="sheet" id={`project-${p.slug}`} aria-labelledby={`project-${p.slug}-title`} data-sheet>
+    <div class="sheet-card">
+      <button class="icon-btn sheet-close" type="button" data-sheet-close aria-label={w.close}>
+        <Icon name="close" size={18} />
+      </button>
+      <div class="sheet-visual" style={`--accent:${p.accent}`}>
+        <ProjectVisual visual={p.visual} uid={`sheet-${p.slug}`} />
+      </div>
+      <div class="sheet-body" style={`--accent:${p.accent}`}>
+        <p class="sheet-kicker">
+          <span class:list={['status-badge', `status-${p.status}`]}>{w.status[p.status]}</span>
+          <span>{w.filters[p.kind]}</span>·<span class="ltr">{p.year}</span>
+        </p>
+        <h2 class="sheet-title ltr" id={`project-${p.slug}-title`}>{p.name}</h2>
+        <p class="sheet-lead">{p.tagline[lang]}</p>
+        <p class="sheet-desc">{p.description[lang]}</p>
+
+        <div class="sheet-cols">
+          <div>
+            <h3 class="sheet-h">{w.journey}</h3>
+            <ol class="journey">
+              {p.journey.map((j, i) => (
+                <li style={`--i:${i}`}>
+                  <span class="journey-when">{j.when[lang]}</span>
+                  <span class="journey-what">{j.what[lang]}</span>
+                </li>
+              ))}
+            </ol>
+          </div>
+          <div>
+            <h3 class="sheet-h">{w.stack}</h3>
+            <ul class="stack">
+              {p.stack.map((s) => <li class="chip ltr">{s}</li>)}
+            </ul>
+            {(p.links.visit || p.links.source) && (
+              <div class="sheet-links">
+                {p.links.visit && (
+                  <a class="btn" href={p.links.visit} target="_blank" rel="noopener noreferrer">
+                    {w.visit} <Icon name="arrow-up-right" size={15} class="flip-rtl" />
+                  </a>
+                )}
+                {p.links.source && (
+                  <a class="btn btn-light" href={p.links.source} target="_blank" rel="noopener noreferrer">
+                    <Icon name="github" size={16} /> {w.source}
+                  </a>
+                )}
+              </div>
+            )}
+          </div>
+        </div>
+      </div>
+    </div>
+  </dialog>
+))}

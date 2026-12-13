@@ -1,0 +1,75 @@
+---
+import Icon from './Icon.astro';
+import { site, type Lang } from '../data/site';
+import { dict } from '../data/i18n';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const a = dict[lang].about;
+const stepIcons = ['sparkle', 'command', 'arrow-up-right'];
+---
+
+<section class="section" id="about" aria-labelledby="about-title">
+  <p class="section-tag"><b>03</b> {a.eyebrow}</p>
+  <div class="panel">
+    <div class="about-grid">
+      <div class="portrait" data-tilt data-reveal>
+        {site.avatar ? <img src={site.avatar} alt={dict[lang].name} width="1000" height="1000" loading="lazy" decoding="async" /> : <span class="portrait-mono ltr" aria-hidden="true">EB</span>}
+        <span class="glare" aria-hidden="true"></span>
+        <span class="portrait-chip"><Icon name="pin" size={14} /> {a.facts[0]!.text}</span>
+      </div>
+
+      <div class="about-copy">
+        <h2 class="h2" id="about-title" data-reveal>{a.title}</h2>
+        <p class="about-lead" data-reveal style="--d:1">{a.lead}</p>
+        <div class="about-body" data-reveal style="--d:2">
+          {a.body.map((p) => <p>{p}</p>)}
+        </div>
+        <ul class="facts" data-reveal style="--d:3">
+          {a.facts.map((f) => <li class="chip"><Icon name={f.icon} size={14} /> {f.text}</li>)}
+        </ul>
+        <dl class="stats" data-reveal style="--d:4">
+          {a.stats.map((s) => (
+            <div class="stat">
+              <dt class="sr-only">{s.label}</dt>
+              <dd style="margin:0">
+                <span class="stat-value ltr" style="display:block">{s.value}</span>
+                <span class="stat-label" aria-hidden="true">{s.label}</span>
+              </dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+    </div>
+
+    <div class="process">
+      <h3 class="h3" data-reveal>{a.processTitle}</h3>
+      <ol class="process-steps">
+        {a.process.map((s, i) => (
+          <li data-reveal style={`--d:${i + 1}`}>
+            <div class="step">
+              <span class="step-ico" aria-hidden="true"><Icon name={stepIcons[i]!} size={18} class={i === 2 ? 'flip-rtl' : undefined} /></span>
+              <span class="step-n ltr">{s.n}</span>
+              <h4 class="step-title">{s.title}</h4>
+              <p class="step-text">{s.text}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </div>
+
+    <div class="toolbox">
+      <h3 class="h3" data-reveal>{a.skillsTitle}</h3>
+      <div class="toolbox-grid">
+        {a.skills.map((g, i) => (
+          <div class="tool-group" data-reveal style={`--d:${i + 1}`}>
+            <h4 class="tool-group-title">{g.group}</h4>
+            <ul>
+              {g.items.map((s) => <li class="chip">{s}</li>)}
+            </ul>
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>

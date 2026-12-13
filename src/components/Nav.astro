@@ -1,0 +1,52 @@
+---
+import Icon from './Icon.astro';
+import type { Lang } from '../data/site';
+import { dict } from '../data/i18n';
+import { otherLang } from '../data/links';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const d = dict[lang];
+const other = otherLang(lang);
+const links = [
+  { id: 'work', label: d.nav.work },
+  { id: 'about', label: d.nav.about },
+  { id: 'social', label: d.nav.social },
+  { id: 'contact', label: d.nav.contact },
+];
+---
+
+<header class="nav" data-nav>
+  <nav class="nav-bar" aria-label="Main">
+    <a class="nav-logo" href={`/${lang}/#top`} aria-label={d.nav.home}><span class="ltr">EB</span></a>
+
+    <div class="nav-links" data-nav-links>
+      <span class="nav-pill" data-nav-pill aria-hidden="true"></span>
+      {links.map((l) => (
+        <a class="nav-link" href={`#${l.id}`} data-nav-link={l.id}>{l.label}</a>
+      ))}
+    </div>
+
+    <span class="nav-sep" aria-hidden="true"></span>
+
+    <div class="nav-end">
+      <a
+        class="lang-btn"
+        href={`/${other}/`}
+        hreflang={other}
+        lang={other}
+        data-lang-switch={other}
+        aria-label={d.nav.switchLabel}
+      >{other === 'he' ? 'עב' : 'EN'}</a>
+
+      <button class="icon-btn nav-cmd" type="button" data-palette-open aria-label={d.nav.commands} aria-keyshortcuts="Control+K Meta+K">
+        <Icon name="command" size={17} />
+      </button>
+      <button class="icon-btn nav-menu" type="button" data-palette-open aria-label={d.nav.menu}>
+        <Icon name="menu" size={20} />
+      </button>
+
+      <a class="btn" href="#contact">{d.nav.cta}</a>
+    </div>
+  </nav>
+</header>

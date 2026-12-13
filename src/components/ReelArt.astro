@@ -1,0 +1,38 @@
+---
+/** Placeholder "video thumbnails" drawn in CSS. TODO: swap for real reel covers. */
+import Icon from './Icon.astro';
+interface Props {
+  art: string;
+  class?: string;
+}
+const { art, class: className } = Astro.props;
+---
+
+<div class:list={['reel-art', `art-${art}`, className]} aria-hidden="true">
+  {art === 'folders' && (
+    <>
+      <span class="ra-float ra-f1"><Icon name="image" size={16} /></span>
+      <span class="ra-float ra-f2"><Icon name="file" size={16} /></span>
+      <span class="ra-float ra-f3"><Icon name="music" size={16} /></span>
+      <Icon name="folder" size={56} class="ra-main" />
+    </>
+  )}
+  {art === 'desk' && (
+    <>
+      <span class="ra-grid" />
+      <Icon name="chip" size={56} class="ra-main" />
+    </>
+  )}
+  {art === 'plant' && (
+    <>
+      <span class="ra-sun" />
+      <Icon name="plant" size={60} class="ra-main" />
+    </>
+  )}
+  {art === 'prompt' && (
+    <span class="ra-prompt ltr">
+      <span class="ra-dim">&gt;</span> build me <br />an app<span class="ra-caret">_</span>
+    </span>
+  )}
+  <span class="ra-play"><Icon name="play" size={10} /></span>
+</div>

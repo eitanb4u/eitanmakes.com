@@ -1,0 +1,57 @@
+---
+import Icon from './Icon.astro';
+import ReelArt from './ReelArt.astro';
+import { site, type Lang } from '../data/site';
+import { dict } from '../data/i18n';
+import { socialMeta } from '../data/links';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const s = dict[lang].social;
+const order = ['tiktok', 'instagram', 'x'] as const;
+// The feed is duplicated so the scroll loops seamlessly.
+const feed = [...s.reels, ...s.reels];
+---
+
+<section class="section" id="social" aria-labelledby="social-title">
+  <p class="section-tag"><b>04</b> {s.eyebrow}</p>
+  <div class="panel">
+    <div class="social-grid">
+      <div>
+        <h2 class="h2" id="social-title" data-reveal>{s.title}</h2>
+        <p class="sub" data-reveal style="--d:1">{s.subtitle}</p>
+        <ul class="platforms">
+          {order.map((k, i) => (
+            <li data-reveal style={`--d:${i + 2}`}>
+              <a class="platform" href={site.socials[k]} target="_blank" rel="noopener noreferrer">
+                <span class={`platform-ico p-${k}`} aria-hidden="true"><Icon name={socialMeta[k].icon} size={24} /></span>
+                <span>
+                  <span class="platform-name" style="display:block">{socialMeta[k].name}</span>
+                  <span class="platform-handle ltr">@{site.handle}</span>
+                </span>
+                <span class="btn btn-sm" aria-hidden="true">{s.follow}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <div class="phone" data-reveal style="--d:2" aria-hidden="true">
+        <div class="phone-screen">
+          <span class="phone-island"></span>
+          <div class="feed">
+            {feed.map((r) => (
+              <div class="feed-item">
+                <ReelArt art={r.art} />
+                <div class="feed-cap">
+                  <b>{r.title}</b>
+                  <span><Icon name="play" size={11} /> <span class="ltr">{r.views}</span> {s.views}</span>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

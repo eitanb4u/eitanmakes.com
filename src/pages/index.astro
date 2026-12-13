@@ -1,0 +1,54 @@
+---
+/**
+ * "/" — picks the language.
+ * On Cloudflare, functions/index.js answers first and redirects by IP country
+ * (Israel → Hebrew, everyone else → English). This page is the fallback for
+ * local dev or any host without that function: it guesses from a saved choice,
+ * then the time zone / browser language.
+ */
+import { languages } from '../data/site';
+const siteUrl = Astro.site ?? new URL('https://example.com');
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Eitan Begayev</title>
+    <meta name="robots" content="noindex, follow" />
+    <meta name="theme-color" content="#2d6b4d" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    {languages.map((l) => <link rel="alternate" hreflang={l} href={new URL(`/${l}/`, siteUrl).href} />)}
+    <script is:inline>
+      (function () {
+        var lang;
+        try {
+          var c = document.cookie.match(/(?:^|;\s*)lang=(en|he)/);
+          lang = (c && c[1]) || localStorage.getItem('lang');
+        } catch (e) {}
+        if (lang !== 'en' && lang !== 'he') {
+          var tz = '';
+          try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) {}
+          var langs = navigator.languages || [navigator.language || ''];
+          var hebrew = /^(Asia\/Jerusalem|Asia\/Tel_Aviv|Israel)$/.test(tz) ||
+            langs.some(function (l) { return /^(he|iw)\b/i.test(l); });
+          lang = hebrew ? 'he' : 'en';
+        }
+        location.replace('/' + lang + '/' + location.search + location.hash);
+      })();
+    </script>
+    <style>
+      html { background: #2d6b4d; color: #fff; font: 600 16px/1.5 system-ui, sans-serif; }
+      body { min-height: 100svh; margin: 0; display: grid; place-items: center; }
+      nav { display: flex; gap: 12px; }
+      a { color: #1d1d1f; background: #fff; padding: 12px 20px; border-radius: 999px; text-decoration: none; }
+    </style>
+  </head>
+  <body>
+    <nav aria-label="Language">
+      <a href="/en/" hreflang="en">English</a>
+      <a href="/he/" hreflang="he" lang="he">עברית</a>
+    </nav>
+  </body>
+</html>

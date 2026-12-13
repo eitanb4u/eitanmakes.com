@@ -1,0 +1,29 @@
+---
+import Base from '../layouts/Base.astro';
+import { dict } from '../data/i18n';
+const en = dict.en.notFound;
+const he = dict.he.notFound;
+---
+
+<Base lang="en" title="Not found · Eitan Begayev" noindex>
+  <main class="nf" id="main">
+    <div class="panel nf-card">
+      <p class="nf-code ltr">404</p>
+      <h1 class="h2">{en.title}</h1>
+      <p class="sub">{en.text}</p>
+      <p class="sub" lang="he" dir="rtl">{he.title} {he.text}</p>
+      <div class="nf-actions">
+        <a class="btn" href="/en/">{en.back}</a>
+        <a class="btn btn-light" href="/he/" lang="he">{he.back}</a>
+      </div>
+    </div>
+  </main>
+</Base>
+
+<style>
+  .nf { min-height: 100svh; display: grid; place-items: center; padding: 24px; }
+  .nf-card { max-width: 640px; text-align: center; }
+  .nf-code { font-family: var(--mono); font-weight: 700; color: var(--blue); margin-bottom: 12px; }
+  .nf .sub { margin-inline: auto; }
+  .nf-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 28px; }
+</style>

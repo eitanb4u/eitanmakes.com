@@ -1,0 +1,76 @@
+---
+import Icon from './Icon.astro';
+import { site, type Lang } from '../data/site';
+import { dict } from '../data/i18n';
+import { bookHref, bookIsExternal } from '../data/links';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const c = dict[lang].contact;
+---
+
+<section class="section" id="contact" aria-labelledby="contact-title">
+  <p class="section-tag"><b>05</b> {c.eyebrow}</p>
+  <div class="panel contact-panel">
+    <div class="contact-grid">
+      <div>
+        <h2 class="h2" id="contact-title" data-reveal>{c.title}</h2>
+        <p class="sub" data-reveal style="--d:1">{c.subtitle}</p>
+        <div class="contact-actions" data-reveal style="--d:2">
+          <a
+            class="btn btn-blue btn-lg"
+            href={bookHref(lang)}
+            {...(bookIsExternal ? { target: '_blank', rel: 'noopener noreferrer', 'data-book': '' } : {})}
+          >
+            <Icon name="calendar" size={18} />
+            {c.book}
+            <Icon name="arrow-right" size={18} class="icon-nudge flip-rtl" />
+          </a>
+          {bookIsExternal && <p class="next-free" data-next-free hidden></p>}
+        </div>
+        <p class="copy-row" data-reveal style="--d:3">
+          <Icon name="mail" size={18} />
+          <a class="ltr" href={`mailto:${site.email}`}>{site.email}</a>
+          <button class="btn btn-ghost-dark btn-sm copy-btn" type="button" data-copy-email={site.email}>
+            <Icon name="copy" size={15} class="icon-copy" />
+            <Icon name="check" size={15} class="icon-check" />
+            {c.copy}
+          </button>
+        </p>
+      </div>
+
+      <form
+        class="form"
+        data-contact-form
+        data-email={site.email}
+        data-subject={c.subjectPrefix}
+        data-sending={c.sending}
+        data-err-email={c.errors.email}
+        data-err-message={c.errors.message}
+        novalidate
+        data-reveal
+        style="--d:2"
+      >
+        <p class="form-title">{c.or}</p>
+        <div class="field">
+          <label for="cf-name">{c.name}</label>
+          <input id="cf-name" name="name" type="text" autocomplete="name" />
+        </div>
+        <div class="field">
+          <label for="cf-email">{c.email}</label>
+          <input id="cf-email" name="email" type="email" autocomplete="email" inputmode="email" dir="ltr" aria-describedby="cf-email-err" />
+          <p class="field-error" id="cf-email-err" aria-live="polite"></p>
+        </div>
+        <div class="field">
+          <label for="cf-message">{c.message}</label>
+          <textarea id="cf-message" name="message" placeholder={c.messagePlaceholder} aria-describedby="cf-message-err"></textarea>
+          <p class="field-error" id="cf-message-err" aria-live="polite"></p>
+        </div>
+        <button class="btn btn-light btn-lg" type="submit">
+          {c.send}
+          <Icon name="arrow-right" size={18} class="icon-nudge flip-rtl" />
+        </button>
+      </form>
+    </div>
+  </div>
+</section>

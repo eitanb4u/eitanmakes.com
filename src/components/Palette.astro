@@ -1,0 +1,118 @@
+---
+/** ⌘K command menu — the fast lane for frequent actions (frequency of use). */
+import Icon from './Icon.astro';
+import { site, type Lang } from '../data/site';
+import { dict } from '../data/i18n';
+import { projects } from '../data/projects';
+import { bookHref, otherLang, socialMeta } from '../data/links';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const d = dict[lang];
+const p = d.palette;
+
+type Item = { id: string; label: string; icon: string; kw: string; href?: string; action?: string; end?: string; external?: boolean; desktopOnly?: boolean; flip?: boolean };
+
+const groups: { title: string; items: Item[] }[] = [
+  {
+    title: p.groups.go,
+    items: [
+      { id: 'go-work', label: d.nav.work, icon: 'grid', href: '#work', kw: 'work projects portfolio עבודות פרויקטים' },
+      ...projects.map((pr) => ({
+        id: `go-${pr.slug}`,
+        label: pr.name,
+        icon: pr.kind === 'mobile' ? 'phone' : pr.kind === 'hardware' ? 'chip' : pr.kind === 'web' ? 'globe' : 'window',
+        action: `project:${pr.slug}`,
+        end: d.work.filters[pr.kind],
+        kw: `${pr.name} ${pr.tagline.en} ${pr.tagline.he} project`,
+      })),
+      { id: 'go-about', label: d.nav.about, icon: 'pin', href: '#about', kw: 'about bio me skills עליי אודות' },
+      { id: 'go-social', label: d.nav.social, icon: 'play', href: '#social', kw: 'social follow reels רשתות' },
+      { id: 'go-contact', label: d.nav.contact, icon: 'mail', href: '#contact', kw: 'contact hire email message צור קשר מייל הודעה' },
+    ],
+  },
+  {
+    title: p.groups.actions,
+    items: [
+      site.bookingUrl
+        ? { id: 'act-book', label: p.actions.book, icon: 'calendar', action: 'book', kw: 'book call meeting schedule calendar שיחה פגישה יומן' }
+        : { id: 'act-book', label: p.actions.book, icon: 'calendar', href: bookHref(lang), kw: 'book call meeting schedule שיחה פגישה' },
+      { id: 'act-copy', label: p.actions.copy, icon: 'copy', action: 'copy-email', end: site.email, kw: 'copy email mail העתק מייל' },
+      { id: 'act-tidy', label: p.actions.tidy, icon: 'grid', action: 'tidy', kw: 'tidy reset desk clean לסדר שולחן', desktopOnly: true },
+      { id: 'act-mat', label: p.actions.mat, icon: 'drop', action: 'mat', kw: 'mat color theme background צבע משטח' },
+      { id: 'act-lang', label: p.actions.lang, icon: 'globe', action: `lang:${otherLang(lang)}`, kw: 'language hebrew english עברית אנגלית שפה' },
+      { id: 'act-top', label: p.actions.top, icon: 'arrow-up', href: '#top', kw: 'top home start למעלה' },
+    ],
+  },
+  {
+    title: p.groups.social,
+    items: (['tiktok', 'instagram', 'x'] as const).map((k) => ({
+      id: `soc-${k}`,
+      label: socialMeta[k].name,
+      icon: socialMeta[k].icon,
+      href: site.socials[k],
+      external: true,
+      end: `@${site.handle}`,
+      kw: `${k} social follow`,
+    })).concat({
+      id: 'soc-github',
+      label: 'GitHub',
+      icon: 'github',
+      href: site.github.url,
+      external: true,
+      end: `@${site.github.user}`,
+      kw: 'github code source repos קוד',
+    }),
+  },
+];
+---
+
+<dialog class="palette" data-palette aria-label={p.title} tabindex="-1">
+  <div class="palette-search">
+    <Icon name="search" size={20} />
+    <input
+      type="text"
+      placeholder={p.placeholder}
+      aria-label={p.placeholder}
+      role="combobox"
+      aria-expanded="true"
+      aria-controls="palette-list"
+      aria-autocomplete="list"
+      autocomplete="off"
+      spellcheck="false"
+      data-palette-input
+    />
+    <span class="kbd">esc</span>
+  </div>
+  <div class="palette-list" id="palette-list" role="listbox" aria-label={p.title} data-palette-list>
+    {groups.map((g) => (
+      <div class="palette-group" role="group" aria-label={g.title} data-palette-group>
+        <p class="palette-group-title" aria-hidden="true">{g.title}</p>
+        {g.items.map((it) => (
+          <div
+            class="palette-item"
+            role="option"
+            id={`pi-${it.id}`}
+            aria-selected="false"
+            data-palette-item
+            data-href={it.href}
+            data-external={it.external ? '' : undefined}
+            data-action={it.action}
+            data-desktop-only={it.desktopOnly ? '' : undefined}
+            data-keywords={`${it.label} ${it.kw}`.toLowerCase()}
+          >
+            <span class="pi-icon" aria-hidden="true"><Icon name={it.icon} size={16} /></span>
+            <span>{it.label}</span>
+            {it.end && <span class="pi-end ltr">{it.end}</span>}
+          </div>
+        ))}
+      </div>
+    ))}
+    <p class="palette-empty" hidden data-palette-empty>{p.empty}</p>
+  </div>
+  <div class="palette-foot" aria-hidden="true">
+    <span><span class="kbd">↑</span><span class="kbd">↓</span> {p.hints.navigate}</span>
+    <span><span class="kbd">↵</span> {p.hints.select}</span>
+    <span><span class="kbd">esc</span> {p.hints.close}</span>
+  </div>
+</dialog>

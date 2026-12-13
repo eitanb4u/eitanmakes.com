@@ -1,0 +1,62 @@
+# Eitan Begayev · Portfolio
+
+An interactive "workbench" portfolio in English and Hebrew. Built with [Astro](https://astro.build) and plain TypeScript; no UI framework.
+
+## Run it locally
+
+```powershell
+npm install
+npm run dev
+```
+
+Then open http://localhost:4321. `/` sends you to `/en/` or `/he/`.
+
+## Where to edit things
+
+| What | File |
+| --- | --- |
+| Email, booking link, social handles, photo | `src/data/site.ts` |
+| Projects (add, remove, reorder) | `src/data/projects.ts` |
+| All text, in both languages (bio, skills, tools, buttons) | `src/data/i18n.ts` |
+| Your photo | put it in `public/images/` and set `avatar` in `site.ts` |
+| Colors, fonts, motion curves | `src/styles/tokens.css` |
+
+## Book a call
+
+"Book a call" opens a live calendar from the separate **Booking** project (`D:\2027 Projects\Booking`, see its README) in a sheet on the page.
+
+- **Turning it on.** Set `PUBLIC_BOOKING_URL` (in Cloudflare Pages: Settings → Variables). Until then the button opens an email draft.
+- **Security headers.** `npm run build` runs `scripts/csp.mjs`, which adds a strict Content-Security-Policy and HSTS to `dist/_headers`. Only the site's own scripts and the booking calendar can run.
+- **Local development.** `.env.development` points at the local booking server, `http://localhost:8787`.
+- **Shareable link.** `eitanmakes.com/#book` opens the calendar directly.
+
+Anything marked `TODO` is placeholder content. Projects with `mock: true` are examples, so delete them before launch.
+
+## How the language is chosen
+
+1. **On Cloudflare:** `functions/index.js` runs only for `/`. It reads the visitor's country from Cloudflare's IP geolocation. Israel → `/he/`, everywhere else → `/en/`.
+2. **The language button** saves the visitor's choice in a `lang` cookie. That choice wins over the IP from then on.
+3. **Anywhere else** (local dev, or a host without that function): `src/pages/index.astro` guesses from the time zone and browser language.
+
+## Deploy: GitHub → Cloudflare Pages
+
+1. Create an empty repository on GitHub, then push:
+   ```powershell
+   git remote add origin https://github.com/<you>/portfolio.git
+   git push -u origin main
+   ```
+2. In Cloudflare, go to **Workers & Pages → Create → Pages → Connect to Git**, then pick the repository.
+3. Build settings:
+   - Framework preset: **Astro**
+   - Build command: `npm run build`
+   - Build output directory: `dist`
+   - The `.node-version` file pins Node 24, which Astro 7 needs.
+4. Deploy. Cloudflare picks up the `functions/` folder automatically, so the IP redirect just works.
+5. Once you buy the domain, add it under **Custom domains** and change `site` in `astro.config.mjs`.
+
+## Shortcuts on the site
+
+- `⌘K` / `Ctrl K` / `/` opens the command menu.
+- On desktop, every card on the desk can be dragged and thrown. **Tidy up** puts them back.
+- Bug, the desk cat, roams the desk on desktop and pushes cards around (they slide back). Click him to hear him talk, or pick him up and drop him somewhere else. He naps if nobody moves for 30 seconds.
+- Footer swatches change the desk mat color.

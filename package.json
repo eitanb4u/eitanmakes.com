@@ -1,0 +1,19 @@
+{
+  "name": "eitan-portfolio",
+  "type": "module",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Eitan Begayev — portfolio. An interactive workbench, in English and Hebrew.",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build && node scripts/csp.mjs",
+    "preview": "astro preview",
+    "astro": "astro"
+  },
+  "dependencies": {
+    "@fontsource-variable/heebo": "^5.3.1",
+    "@fontsource-variable/inter": "^5.3.2",
+    "@fontsource-variable/jetbrains-mono": "^5.3.1",
+    "astro": "^7.5.1"
+  }
+}

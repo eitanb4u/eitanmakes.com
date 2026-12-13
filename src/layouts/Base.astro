@@ -1,0 +1,90 @@
+---
+import '@fontsource-variable/inter';
+import '@fontsource-variable/heebo';
+import '@fontsource-variable/jetbrains-mono';
+import '../styles/tokens.css';
+import '../styles/base.css';
+import '../styles/components.css';
+import '../styles/desk.css';
+import '../styles/sections.css';
+import '../styles/viz.css';
+
+import { languages, site, type Lang } from '../data/site';
+import { dict } from '../data/i18n';
+
+interface Props {
+  lang: Lang;
+  title?: string;
+  description?: string;
+  noindex?: boolean;
+}
+const { lang, noindex = false } = Astro.props;
+const d = dict[lang];
+const title = Astro.props.title ?? d.meta.title;
+const description = Astro.props.description ?? d.meta.description;
+const siteUrl = Astro.site ?? new URL('https://example.com');
+const canonical = new URL(`/${lang}/`, siteUrl).href;
+
+/** Only what the browser scripts need. */
+const clientStrings = {
+  lang,
+  toast: d.toast,
+  mats: d.mats,
+  mascot: d.mascot.lines,
+  palette: { lang: d.palette.actions.lang },
+  email: site.email,
+  booking: d.booking,
+  timeZone: site.timeZone,
+  locale: d.locale,
+};
+---
+
+<!doctype html>
+<html lang={lang} dir={d.dir} data-mat="green">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
+    {!noindex && languages.map((l) => <link rel="alternate" hreflang={l} href={new URL(`/${l}/`, siteUrl).href} />)}
+    {!noindex && <link rel="alternate" hreflang="x-default" href={new URL('/', siteUrl).href} />}
+    <meta name="theme-color" content="#2d6b4d" />
+    <meta name="color-scheme" content="light" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:locale" content={lang === 'he' ? 'he_IL' : 'en_US'} />
+    <meta property="og:image" content={new URL(site.shareImage, siteUrl).href} />
+    <meta property="og:image:width" content="600" />
+    <meta property="og:image:height" content="600" />
+    <meta property="og:image:alt" content={d.name} />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:image" content={new URL(site.shareImage, siteUrl).href} />
+    <meta name="twitter:site" content={`@${site.handle}`} />
+
+    <script is:inline>
+      // Runs before paint: enable JS styles + restore the chosen desk mat (no flash).
+      (function () {
+        var d = document.documentElement;
+        d.classList.add('js');
+        try {
+          var m = localStorage.getItem('mat');
+          if (m && /^(green|graphite|blue|clay)$/.test(m)) d.setAttribute('data-mat', m);
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#work">{d.skip}</a>
+    <slot />
+    <div class="toasts" data-toasts role="status" aria-live="polite"></div>
+    <script type="application/json" id="client-strings" set:html={JSON.stringify(clientStrings)} />
+    <script>
+      import '../scripts/main';
+    </script>
+  </body>
+</html>
