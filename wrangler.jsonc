@@ -1,0 +1,23 @@
+// Cloudflare Worker for eitanmakes.com. Cloudflare builds and deploys it on every push to main
+// (build: `npm run build`, deploy: `npx wrangler deploy`).
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "eitanmakes",
+  "main": "worker/index.js",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    // Only the bare address runs code (language pick). Everything else is a static file, which
+    // doesn't count toward the free plan's daily request limit shared with the booking system.
+    "run_worker_first": ["/"],
+    "not_found_handling": "404-page"
+  },
+  "routes": [
+    { "pattern": "eitanmakes.com", "custom_domain": true },
+    { "pattern": "www.eitanmakes.com", "custom_domain": true }
+  ],
+  // The site has no server-side secrets and no workers.dev preview address.
+  "workers_dev": false,
+  "preview_urls": false
+}

@@ -1,5 +1,5 @@
 /**
- * After `astro build`: write the site's security headers into dist/_headers (Cloudflare Pages reads it).
+ * After `astro build`: write the site's security headers into dist/_headers (Cloudflare serves them with every file).
  *
  * The Content-Security-Policy only lets the browser run this site's own files, the booking panel from
  * PUBLIC_BOOKING_URL, and the few small inline scripts Astro puts in the pages, each pinned by its

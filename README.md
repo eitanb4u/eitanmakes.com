@@ -25,7 +25,7 @@ Then open http://localhost:4321. `/` sends you to `/en/` or `/he/`.
 
 "Book a call" opens a live calendar from the separate **Booking** project (`D:\2027 Projects\Booking`, see its README) in a sheet on the page.
 
-- **Turning it on.** Set `PUBLIC_BOOKING_URL` (in Cloudflare Pages: Settings → Variables). Until then the button opens an email draft.
+- **Turning it on.** Set `PUBLIC_BOOKING_URL` (in Cloudflare: the Worker's Settings → Build → Variables). Until then the button opens an email draft.
 - **Security headers.** `npm run build` runs `scripts/csp.mjs`, which adds a strict Content-Security-Policy and HSTS to `dist/_headers`. Only the site's own scripts and the booking calendar can run.
 - **Local development.** `.env.development` points at the local booking server, `http://localhost:8787`.
 - **Shareable link.** `eitanmakes.com/#book` opens the calendar directly.
@@ -34,25 +34,24 @@ Anything marked `TODO` is placeholder content. Projects with `mock: true` are ex
 
 ## How the language is chosen
 
-1. **On Cloudflare:** `functions/index.js` runs only for `/`. It reads the visitor's country from Cloudflare's IP geolocation. Israel → `/he/`, everywhere else → `/en/`.
+1. **On Cloudflare:** `worker/index.js` runs only for `/`. It reads the visitor's country from Cloudflare's IP geolocation. Israel → `/he/`, everywhere else → `/en/`.
 2. **The language button** saves the visitor's choice in a `lang` cookie. That choice wins over the IP from then on.
 3. **Anywhere else** (local dev, or a host without that function): `src/pages/index.astro` guesses from the time zone and browser language.
 
-## Deploy: GitHub → Cloudflare Pages
+## Deploy: GitHub → Cloudflare (Worker)
 
-1. Create an empty repository on GitHub, then push:
-   ```powershell
-   git remote add origin https://github.com/<you>/portfolio.git
-   git push -u origin main
-   ```
-2. In Cloudflare, go to **Workers & Pages → Create → Pages → Connect to Git**, then pick the repository.
-3. Build settings:
-   - Framework preset: **Astro**
+The site runs as a Cloudflare Worker with static assets (`wrangler.jsonc`). Every push to `main` builds and deploys it.
+
+1. In Cloudflare, go to **Compute → Workers & Pages → Create application → From Git repository → Continue with GitHub**, then pick this repository (give the Cloudflare GitHub app access to this repository only).
+2. Build settings:
    - Build command: `npm run build`
-   - Build output directory: `dist`
+   - Deploy command: `npx wrangler deploy`
+   - Build variable: `PUBLIC_BOOKING_URL` = `https://book.eitanmakes.com` (the build stops if it's missing while the booking sheet is on the site).
    - The `.node-version` file pins Node 24, which Astro 7 needs.
-4. Deploy. Cloudflare picks up the `functions/` folder automatically, so the IP redirect just works.
-5. Once you buy the domain, add it under **Custom domains** and change `site` in `astro.config.mjs`.
+3. Deploying attaches `eitanmakes.com` and `www.eitanmakes.com` (from `routes` in `wrangler.jsonc`), with their DNS records and https certificates.
+4. Only `/` runs code (`worker/index.js`: language pick, www/http → https://eitanmakes.com). Every other file is served directly, so a traffic spike doesn't use up the free plan's daily request limit, which the booking system shares.
+
+Try the Worker locally: `npm run build`, then `npx wrangler dev`.
 
 ## Shortcuts on the site
 
