@@ -16,6 +16,7 @@ Then open http://localhost:4321. `/` sends you to `/en/` or `/he/`.
 | What | File |
 | --- | --- |
 | Email, booking link, social handles, photo | `src/data/site.ts` |
+| Videos on the desk and in the phone | the **EitanMakes app** → Site tab (not in the code) |
 | Projects (add, remove, reorder) | `src/data/projects.ts` |
 | All text, in both languages (bio, skills, tools, buttons) | `src/data/i18n.ts` |
 | Your photo | put it in `public/images/` and set `avatar` in `site.ts` |
@@ -30,7 +31,11 @@ Then open http://localhost:4321. `/` sends you to `/en/` or `/he/`.
 - **Local development.** `.env.development` points at the local booking server, `http://localhost:8787`.
 - **Shareable link.** `eitanmakes.com/#book` opens the calendar directly.
 
-Anything marked `TODO` is placeholder content. Projects with `mock: true` are examples, so delete them before launch.
+## Videos
+
+`npm run build` first runs `scripts/videos.mjs`. It fetches the videos you manage in the app from `PUBLIC_BOOKING_URL` and bakes them into the site (`src/data/videos.json`, `public/covers/`). If the app can't be reached, the site builds with the saved ones. In the browser, `src/scripts/videos.ts` swaps in anything you changed since the last build.
+
+Run `npm run videos` to refresh them from the local booking server.
 
 ## How the language is chosen
 

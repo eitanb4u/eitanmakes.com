@@ -60,7 +60,7 @@ const en = {
     eyebrow: 'Selected work',
     title: "Things I've built.",
     subtitle:
-      'Websites, apps, tools and hardware. Every one started as an idea and a conversation with AI.',
+      'Free and open source. Every one started as an idea and a conversation with AI.',
     filters: { all: 'All', web: 'Web', desktop: 'Desktop', mobile: 'Mobile', hardware: 'Hardware' },
     filterLabel: 'Filter projects',
     open: 'View project',
@@ -87,8 +87,8 @@ const en = {
       { icon: 'bolt', text: 'AI-native workflow' },
     ],
     stats: [
-      { value: '1', label: 'product shipped' },
-      { value: '3', label: 'in the workshop' },
+      { value: '3', label: 'products shipped' },
+      { value: '30', label: 'day build series, on video' },
       { value: '24/7', label: 'curious' },
     ],
     processTitle: 'How I build',
@@ -109,13 +109,7 @@ const en = {
     title: 'Follow the build.',
     subtitle: 'I share everything I make: the wins, the fails and the 2 AM breakthroughs.',
     follow: 'Follow',
-    views: 'views',
-    reels: [
-      { title: 'Building Sorty in a weekend', views: '12.4K', platform: 'tiktok', art: 'folders' },
-      { title: 'My desk for code + hardware', views: '8.1K', platform: 'instagram', art: 'desk' },
-      { title: 'Teaching an ESP32 to water my plants', views: '21K', platform: 'tiktok', art: 'plant' },
-      { title: 'Prompt → working app in one hour', views: '5.6K', platform: 'x', art: 'prompt' },
-    ],
+    episode: 'Episode',
   },
   contact: {
     eyebrow: 'Contact',
@@ -254,7 +248,7 @@ const he: Dict = {
   work: {
     eyebrow: 'עבודות נבחרות',
     title: 'דברים שבניתי.',
-    subtitle: 'אתרים, אפליקציות, כלים וחומרה. כל אחד מהם התחיל כרעיון ושיחה עם AI.',
+    subtitle: 'חינמיים ובקוד פתוח. כל אחד מהם התחיל כרעיון ושיחה עם AI.',
     filters: { all: 'הכל', web: 'ווב', desktop: 'דסקטופ', mobile: 'מובייל', hardware: 'חומרה' },
     filterLabel: 'סינון פרויקטים',
     open: 'לפרויקט',
@@ -281,8 +275,8 @@ const he: Dict = {
       { icon: 'bolt', text: 'עבודה מבוססת AI' },
     ],
     stats: [
-      { value: '1', label: 'מוצר שהושק' },
-      { value: '3', label: 'בסדנה עכשיו' },
+      { value: '3', label: 'מוצרים שהושקו' },
+      { value: '30', label: 'ימים בסדרת הסרטונים' },
       { value: '24/7', label: 'סקרן' },
     ],
     processTitle: 'איך אני בונה',
@@ -303,13 +297,7 @@ const he: Dict = {
     title: 'עקבו אחרי הבנייה.',
     subtitle: 'אני משתף את כל מה שאני בונה: ההצלחות, הכישלונות ופריצות הדרך של שתיים בלילה.',
     follow: 'לעקוב',
-    views: 'צפיות',
-    reels: [
-      { title: 'בונים את Sorty בסוף שבוע', views: '12.4K', platform: 'tiktok', art: 'folders' },
-      { title: 'השולחן שלי לקוד ולחומרה', views: '8.1K', platform: 'instagram', art: 'desk' },
-      { title: 'מלמד ESP32 להשקות לי את העציצים', views: '21K', platform: 'tiktok', art: 'plant' },
-      { title: 'מפרומפט לאפליקציה עובדת בשעה', views: '5.6K', platform: 'x', art: 'prompt' },
-    ],
+    episode: 'פרק',
   },
   contact: {
     eyebrow: 'צור קשר',

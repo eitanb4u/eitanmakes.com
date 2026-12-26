@@ -6,7 +6,8 @@
   "description": "Eitan Begayev — portfolio. An interactive workbench, in English and Hebrew.",
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build && node scripts/csp.mjs",
+    "build": "node scripts/videos.mjs && astro build && node scripts/csp.mjs",
+    "videos": "node --env-file=.env.development scripts/videos.mjs",
     "preview": "astro preview",
     "astro": "astro"
   },

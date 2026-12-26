@@ -1,16 +1,24 @@
 ---
 import Icon from './Icon.astro';
-import ReelArt from './ReelArt.astro';
+import VideoCover from './VideoCover.astro';
 import { site, type Lang } from '../data/site';
 import { dict } from '../data/i18n';
 import { socialMeta } from '../data/links';
+import { FEED_LENGTH, feedVideos, videos } from '../data/videos';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const s = dict[lang].social;
 const order = ['tiktok', 'instagram', 'x'] as const;
 // The feed is duplicated so the scroll loops seamlessly.
-const feed = [...s.reels, ...s.reels];
+const feed = [...feedVideos, ...feedVideos];
+const baked = {
+  api: site.bookingUrl,
+  version: videos.version,
+  covers: Object.fromEntries(videos.posts.map((v) => [v.cover, v.src])),
+  episode: s.episode,
+  feed: FEED_LENGTH,
+};
 ---
 
 <section class="section" id="social" aria-labelledby="social-title">
@@ -36,18 +44,15 @@ const feed = [...s.reels, ...s.reels];
         </ul>
       </div>
 
-      <div class="phone" data-reveal style="--d:2" aria-hidden="true">
+      <!-- The same videos as links on the desk and the profiles beside it, so keyboards and screen readers skip this one. -->
+      <div class="phone" data-video-phone data-reveal style="--d:2" aria-hidden="true" hidden={!feed.length}>
         <div class="phone-screen">
           <span class="phone-island"></span>
-          <div class="feed">
-            {feed.map((r) => (
-              <div class="feed-item">
-                <ReelArt art={r.art} />
-                <div class="feed-cap">
-                  <b>{r.title}</b>
-                  <span><Icon name="play" size={11} /> <span class="ltr">{r.views}</span> {s.views}</span>
-                </div>
-              </div>
+          <div class="feed" style={`--n:${feedVideos.length}`}>
+            {feed.map((v) => (
+              <a class="feed-item" href={v.url} target="_blank" rel="noopener noreferrer" tabindex="-1">
+                <VideoCover video={v} lang={lang} variant="feed" />
+              </a>
             ))}
           </div>
         </div>
@@ -55,3 +60,8 @@ const feed = [...s.reels, ...s.reels];
     </div>
   </div>
 </section>
+
+<script type="application/json" data-videos is:inline set:html={JSON.stringify(baked).replace(/</g, '\\u003c')} />
+<template data-video-icons>
+  {order.map((k) => <span data-p={k}><Icon name={k} size={12} /></span>)}
+</template>

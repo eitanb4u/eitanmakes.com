@@ -51,7 +51,7 @@ const usedKinds = kinds.filter((k) => k === 'all' || projects.some((p) => p.kind
           ></button>
           <span class="glare" aria-hidden="true"></span>
           <div class="work-visual">
-            <ProjectVisual visual={p.visual} uid={`card-${p.slug}`} />
+            <ProjectVisual visual={p.visual} lang={lang} />
           </div>
           <div class="work-info">
             <div class="work-row">
@@ -84,7 +84,7 @@ const usedKinds = kinds.filter((k) => k === 'all' || projects.some((p) => p.kind
         <Icon name="close" size={18} />
       </button>
       <div class="sheet-visual" style={`--accent:${p.accent}`}>
-        <ProjectVisual visual={p.visual} uid={`sheet-${p.slug}`} />
+        <ProjectVisual visual={p.visual} lang={lang} />
       </div>
       <div class="sheet-body" style={`--accent:${p.accent}`}>
         <p class="sheet-kicker">
@@ -116,7 +116,7 @@ const usedKinds = kinds.filter((k) => k === 'all' || projects.some((p) => p.kind
               <div class="sheet-links">
                 {p.links.visit && (
                   <a class="btn" href={p.links.visit} target="_blank" rel="noopener noreferrer">
-                    {w.visit} <Icon name="arrow-up-right" size={15} class="flip-rtl" />
+                    {p.links.visitLabel?.[lang] ?? w.visit} <Icon name="arrow-up-right" size={15} class="flip-rtl" />
                   </a>
                 )}
                 {p.links.source && (

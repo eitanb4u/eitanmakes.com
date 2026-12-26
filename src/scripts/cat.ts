@@ -196,7 +196,7 @@ export function initCat() {
     const pool: [HTMLElement, number][] = [];
     for (const [id, weight] of Object.entries(PUSHABLE)) {
       const c = card(id);
-      if (!c || id === lastPush || c.classList.contains('is-dragging')) continue;
+      if (!c || c.hidden || id === lastPush || c.classList.contains('is-dragging')) continue;
       const r = rel(c);
       if (r.l < 0 || r.r > sw || r.t < 0 || r.b > sh) continue; // only cards fully on the desk
       pool.push([c, weight]);

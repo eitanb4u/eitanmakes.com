@@ -1,0 +1,25 @@
+---
+/** A video's cover, title and episode. videos.ts (client) refills the same elements when you change something in the app. */
+import Icon from './Icon.astro';
+import type { Lang } from '../data/site';
+import { dict } from '../data/i18n';
+import { videoMeta, videoTitle, type Video } from '../data/videos';
+
+interface Props { video?: Video; lang: Lang; variant: 'polaroid' | 'feed'; eager?: boolean }
+const { video: v, lang, variant, eager } = Astro.props;
+const title = v ? videoTitle(v, lang) : { text: '', lang, dir: dict[lang].dir };
+---
+
+<span class="cover">
+  {v
+    ? <img data-v-img src={v.src} alt="" width="540" height="960" loading={eager ? undefined : 'lazy'} decoding="async" draggable="false" />
+    : <img data-v-img alt="" width="540" height="960" decoding="async" draggable="false" />}
+  <span class="cover-play" aria-hidden="true"><Icon name="play" size={10} /></span>
+</span>
+<span class={variant === 'polaroid' ? 'polaroid-text' : 'feed-cap'}>
+  <span class={variant === 'polaroid' ? 'polaroid-cap' : 'feed-title'} data-v-title lang={title.lang} dir={title.dir}>{title.text}</span>
+  <span class={variant === 'polaroid' ? 'polaroid-meta' : 'feed-meta'}>
+    <span class="v-ico" data-v-ico data-p={v?.platform}>{v && <Icon name={v.platform} size={12} />}</span>
+    <span data-v-meta>{v && videoMeta(v, dict[lang].social.episode)}</span>
+  </span>
+</span>

@@ -4,6 +4,7 @@ import { initPalette } from './palette';
 import { initBooking } from './book';
 import { initFilters, initSheets, initTilt } from './work';
 import { initViz } from './sorty';
+import { initVideos } from './videos';
 import { copyEmail, initLangSwitch, initMat, initModKeys, strings, toast } from './ui';
 
 /* Each feature is isolated: one failing never takes the page down. */
@@ -166,6 +167,7 @@ safe(initSheets);
 safe(initViz);
 safe(initPalette);
 safe(initBooking);
+safe(initVideos);
 safe(initCopy);
 safe(initForm);
 

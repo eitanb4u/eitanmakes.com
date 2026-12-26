@@ -1,9 +1,10 @@
 ---
 import Icon from './Icon.astro';
-import ReelArt from './ReelArt.astro';
+import VideoCover from './VideoCover.astro';
 import { site, type Lang } from '../data/site';
 import { dict } from '../data/i18n';
 import { bookHref, bookIsExternal, socialMeta } from '../data/links';
+import { deskVideos, videoLabel } from '../data/videos';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
@@ -184,27 +185,21 @@ const external = { target: '_blank', rel: 'noopener noreferrer' };
       </a>
     </article>
 
-    <!-- Latest reels (polaroids) -->
-    {d.social.reels.map((reel, i) => {
-      const p = polaroids[i]!;
-      const platform = reel.platform as keyof typeof site.socials;
+    <!-- Latest videos (polaroids), managed in the EitanMakes app -->
+    {polaroids.map((p, i) => {
+      const v = deskVideos[i];
       return (
         <a
           class="desk-item polaroid"
           data-item={`polaroid-${i}`}
-          href={site.socials[platform]}
+          data-video-spot
+          hidden={!v}
+          href={v?.url ?? site.socials.tiktok}
           {...external}
           style={`--x:${p.x};--y:${p.y};--r:${p.r}deg;--rm:${p.rm}deg;--i:${7 + i}`}
-          aria-label={`${reel.title} · ${socialMeta[platform].name}`}
+          aria-label={v && videoLabel(v, lang, d.social.episode)}
         >
-          <span class="polaroid-inner">
-            <ReelArt art={reel.art} />
-            <span class="polaroid-cap" style="display:block">{reel.title}</span>
-            <span class="polaroid-meta">
-              <Icon name={socialMeta[platform].icon} size={11} />
-              <span class="ltr">{reel.views}</span> {d.social.views}
-            </span>
-          </span>
+          <span class="polaroid-inner"><VideoCover video={v} lang={lang} variant="polaroid" eager /></span>
         </a>
       );
     })}
