@@ -1,5 +1,5 @@
 /**
- * Before `astro build`: fetch the videos you manage in the EitanMakes app (the Booking project) and
+ * Before `astro build`: fetch the videos you manage in the EitanMakes app and
  * bake them into the site: src/data/videos.json + public/covers/.
  *
  * Both are committed, so if the app can't be reached the site simply builds with the last known videos.

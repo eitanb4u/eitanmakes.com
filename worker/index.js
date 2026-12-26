@@ -1,5 +1,5 @@
 /**
- * The site's Cloudflare Worker. Every page and file is served straight from dist/ (free and fast);
+ * The site's Cloudflare Worker. Every page and file is served straight from dist/;
  * this code runs only for the bare address "/" (see run_worker_first in wrangler.jsonc). There it:
  *   - sends www and plain http to https://eitanmakes.com (one address for links and search engines),
  *   - picks the language before any HTML is sent:

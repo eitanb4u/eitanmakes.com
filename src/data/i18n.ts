@@ -1,6 +1,6 @@
 /**
  * All interface text, in English and Hebrew.
- * About / skills / tools copy here is placeholder (TODO) — rewrite it in your own words.
+ * Every string on the site lives here, so both languages stay in step.
  */
 import type { Lang } from './site';
 

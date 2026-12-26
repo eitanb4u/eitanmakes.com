@@ -1,7 +1,6 @@
 /**
  * ─────────────────────────────────────────────────────────────
- *  SITE SETTINGS — the one file to edit for links & identity.
- *  Everything marked TODO is placeholder data. Replace before launch.
+ *  SITE SETTINGS: the one file to edit for links & identity.
  * ─────────────────────────────────────────────────────────────
  */
 
@@ -13,10 +12,9 @@ export const site = {
   email: 'eitanmakes@gmail.com',
 
   /**
-   * Your booking app (the separate "Booking" project), e.g. 'https://book.eitanmakes.com'.
+   * The booking calendar's address.
    * "Book a call" opens its calendar in a sheet right here on the site.
    * While empty, "Book a call" opens an email draft titled "Let's book a call".
-   * Local development reads PUBLIC_BOOKING_URL from .env.development instead.
    */
   bookingUrl: ((import.meta.env.PUBLIC_BOOKING_URL as string | undefined) || '').replace(/\/$/, ''),
 

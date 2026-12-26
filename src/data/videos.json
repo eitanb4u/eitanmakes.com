@@ -1,5 +1,5 @@
 {
-  "version": "057fe9f965914e42",
+  "version": "ef368bcc82d523fb",
   "posts": [
     {
       "id": "3c5533ac-276b-422a-9c29-4e5490f9660d",
@@ -124,8 +124,8 @@
     },
     {
       "id": "9a3abd24-df36-4eeb-ac7e-7366f6fa1df8",
-      "platform": "instagram",
-      "url": "https://www.instagram.com/reel/DhI0MRHHCTu/",
+      "platform": "tiktok",
+      "url": "https://www.tiktok.com/@eitanmakes/video/7721052071880838420",
       "en": "Claude builds you custom widgets",
       "he": "קלוד בונה לכם ווידג׳טים",
       "episode": 3,
@@ -135,9 +135,9 @@
     }
   ],
   "desk": [
-    "34a50a95-77cd-4736-b11f-63057c9e906c",
+    "6e142500-c6d6-40f3-a393-695ee34e75af",
+    "9a3abd24-df36-4eeb-ac7e-7366f6fa1df8",
     "3c5533ac-276b-422a-9c29-4e5490f9660d",
-    "50453fff-22f9-4219-9fb3-dc30da120fe0",
     "3961e091-61ad-4b97-a355-36c8c6dce2cc"
   ]
 }
