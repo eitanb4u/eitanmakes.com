@@ -4,8 +4,9 @@
   X-Frame-Options: DENY
   Permissions-Policy: camera=(), microphone=(), geolocation=(), interest-cohort=()
 
+# Five minutes, not "forever": this also applies to 404s, which a visitor can hit for a few seconds during a deploy.
 /_astro/*
-  Cache-Control: public, max-age=31536000, immutable
+  Cache-Control: public, max-age=300
 
 /covers/*
-  Cache-Control: public, max-age=31536000, immutable
+  Cache-Control: public, max-age=300
