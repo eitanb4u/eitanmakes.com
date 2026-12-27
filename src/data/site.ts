@@ -38,11 +38,15 @@ export const site = {
 
   /** Links for the "tools I use" card. */
   toolLinks: {
-    Claude: 'https://claude.ai',
-    Cursor: 'https://cursor.com',
-    ESP32: 'https://www.espressif.com/en/products/socs/esp32',
-    KiCad: 'https://www.kicad.org',
+    'Claude Code': 'https://claude.com/product/claude-code',
+    Codex: 'https://openai.com/codex/',
+    'VS Code': 'https://code.visualstudio.com',
+    Figma: 'https://www.figma.com',
+    'T3 Code': 'https://t3.codes',
+    Antigravity: 'https://antigravity.google',
+    GitHub: 'https://github.com/eitanb4u',
     Cloudflare: 'https://www.cloudflare.com',
+    Spaceship: 'https://www.spaceship.com',
   } as Record<string, string>,
 
   /** Shown in the "local time" widget. */

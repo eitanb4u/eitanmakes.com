@@ -278,7 +278,7 @@ html.js .desk:not(.desk-ready) .desk-item {
 .tools-tag { font-family: var(--mono); font-size: 11px; font-style: italic; color: var(--blue); }
 .tool-row {
   display: grid;
-  grid-template-columns: 30px 82px 1fr 16px;
+  grid-template-columns: 30px 88px 1fr 16px;
   align-items: center;
   gap: 10px;
   min-height: 46px;
@@ -287,6 +287,7 @@ html.js .desk:not(.desk-ready) .desk-item {
   font-size: 13.5px;
   transition: background-color var(--t-fast) var(--ease-out);
 }
+@media (hover: hover) and (pointer: fine) { .tool-row { min-height: 41px; } }
 .tool-row:hover { background: var(--paper-2); }
 .tool-row + .tool-row { box-shadow: 0 -1px 0 var(--hair); }
 .tool-row:hover,
@@ -306,6 +307,10 @@ html.js .desk:not(.desk-ready) .desk-item {
 .tool-go { color: var(--ink-3); transition: transform 380ms var(--spring-bouncy), color var(--t) var(--ease-out); }
 .tool-row:hover .tool-go { color: var(--ink); transform: translate(2px, -2px); }
 :root[dir='rtl'] .tool-row:hover .tool-go { transform: scaleX(-1) translate(2px, -2px); }
+
+.more-tools { display: grid; grid-template-columns: repeat(5, 1fr); margin-top: 4px; padding-top: 6px; box-shadow: 0 -1px 0 var(--hair); }
+.more-tools a { display: grid; justify-items: center; gap: 5px; padding: 6px 0 4px; border-radius: 10px; font-size: 11px; font-weight: 500; color: var(--ink-2); transition: background var(--t) var(--ease-out), color var(--t) var(--ease-out); }
+.more-tools a:hover { background: var(--paper-2); color: var(--ink); }
 
 /* ── CTA card ── */
 .cta-card {

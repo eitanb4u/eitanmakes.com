@@ -164,6 +164,16 @@ const external = { target: '_blank', rel: 'noopener noreferrer' };
           </li>
         ))}
       </ul>
+      <ul class="more-tools ltr">
+        {d.moreTools.map((tool) => (
+          <li>
+            <a href={site.toolLinks[tool.name]} {...external}>
+              <span class="tool-ico" style={`--tint:${tool.tint}`} aria-hidden="true"><Icon name={tool.icon} size={16} /></span>
+              {tool.name}
+            </a>
+          </li>
+        ))}
+      </ul>
     </article>
 
     <!-- Call to action -->

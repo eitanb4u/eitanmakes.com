@@ -50,11 +50,18 @@ const en = {
     reels: 'Latest reels',
   },
   tools: [
-    { name: 'Claude', note: 'writes code with me', icon: 'burst', tint: '#d97757' },
-    { name: 'Cursor', note: 'where I build', icon: 'cursor', tint: '#111111' },
-    { name: 'ESP32', note: 'brains for my gadgets', icon: 'chip', tint: '#2f7d5b' },
-    { name: 'KiCad', note: 'designs my circuit boards', icon: 'pcb', tint: '#3b5bdb' },
-    { name: 'Cloudflare', note: 'hosts this site', icon: 'cloud', tint: '#f38020' },
+    { name: 'Claude Code', note: 'builds with me', icon: 'claude-code', tint: '#d97757' },
+    { name: 'Codex', note: 'my other AI builder', icon: 'codex', tint: '#111111' },
+    { name: 'VS Code', note: 'where I edit code', icon: 'vscode', tint: '#0078d4' },
+    { name: 'Figma', note: 'where I design', icon: 'figma', tint: '#f24e1e' },
+  ],
+  /** The small icons under them. */
+  moreTools: [
+    { name: 'T3 Code', icon: 't3', tint: '#27272a' },
+    { name: 'Antigravity', icon: 'antigravity', tint: '#4285f4' },
+    { name: 'GitHub', icon: 'github', tint: '#24292f' },
+    { name: 'Cloudflare', icon: 'cloudflare', tint: '#f38020' },
+    { name: 'Spaceship', icon: 'spaceship', tint: '#394eff' },
   ],
   work: {
     eyebrow: 'Selected work',
@@ -99,9 +106,9 @@ const en = {
     ],
     skillsTitle: 'Toolbox',
     skills: [
-      { group: 'Software', items: ['TypeScript', 'React', 'Node.js', 'Python', 'Astro'] },
-      { group: 'Hardware', items: ['ESP32', 'Arduino', 'KiCad', '3D printing', 'Soldering'] },
-      { group: 'AI', items: ['Claude', 'Cursor', 'AI agents', 'MCP', 'Prompt design'] },
+      { group: 'Software', items: ['TypeScript', 'HTML & CSS', 'React', 'Next.js', 'Expo', 'Python', 'Tauri', 'Supabase', 'Cloudflare Workers'] },
+      { group: 'Hardware', items: ['ESP32', 'Arduino', 'Soldering', 'KiCad', 'Circuit board design'] },
+      { group: 'AI', items: ['Claude Code', 'Codex', 'AI agents', 'MCP', 'Custom skills', 'Videos made from code', 'AI inside apps'] },
     ],
   },
   social: {
@@ -239,11 +246,18 @@ const he: Dict = {
     reels: 'הסרטונים האחרונים',
   },
   tools: [
-    { name: 'Claude', note: 'כותב איתי קוד', icon: 'burst', tint: '#d97757' },
-    { name: 'Cursor', note: 'איפה שאני בונה', icon: 'cursor', tint: '#111111' },
-    { name: 'ESP32', note: "המוח של הגאדג'טים", icon: 'chip', tint: '#2f7d5b' },
-    { name: 'KiCad', note: 'מעצב את המעגלים שלי', icon: 'pcb', tint: '#3b5bdb' },
-    { name: 'Cloudflare', note: 'מארח את האתר הזה', icon: 'cloud', tint: '#f38020' },
+    { name: 'Claude Code', note: 'בונה איתי', icon: 'claude-code', tint: '#d97757' },
+    { name: 'Codex', note: 'בונה ה-AI הנוסף שלי', icon: 'codex', tint: '#111111' },
+    { name: 'VS Code', note: 'איפה שאני עורך קוד', icon: 'vscode', tint: '#0078d4' },
+    { name: 'Figma', note: 'איפה שאני מעצב', icon: 'figma', tint: '#f24e1e' },
+  ],
+  /** The small icons under them. */
+  moreTools: [
+    { name: 'T3 Code', icon: 't3', tint: '#27272a' },
+    { name: 'Antigravity', icon: 'antigravity', tint: '#4285f4' },
+    { name: 'GitHub', icon: 'github', tint: '#24292f' },
+    { name: 'Cloudflare', icon: 'cloudflare', tint: '#f38020' },
+    { name: 'Spaceship', icon: 'spaceship', tint: '#394eff' },
   ],
   work: {
     eyebrow: 'עבודות נבחרות',
@@ -287,9 +301,9 @@ const he: Dict = {
     ],
     skillsTitle: 'ארגז הכלים',
     skills: [
-      { group: 'תוכנה', items: ['TypeScript', 'React', 'Node.js', 'Python', 'Astro'] },
-      { group: 'חומרה', items: ['ESP32', 'Arduino', 'KiCad', 'הדפסת תלת־ממד', 'הלחמה'] },
-      { group: 'AI', items: ['Claude', 'Cursor', 'סוכני AI', 'MCP', 'כתיבת פרומפטים'] },
+      { group: 'תוכנה', items: ['TypeScript', 'HTML & CSS', 'React', 'Next.js', 'Expo', 'Python', 'Tauri', 'Supabase', 'Cloudflare Workers'] },
+      { group: 'חומרה', items: ['ESP32', 'Arduino', 'הלחמה', 'KiCad', 'תכנון מעגלים מודפסים'] },
+      { group: 'AI', items: ['Claude Code', 'Codex', 'סוכני AI', 'MCP', 'סקילים מותאמים', 'סרטונים מקוד', 'AI בתוך אפליקציות'] },
     ],
   },
   social: {
