@@ -112,10 +112,16 @@ function initCopy() {
   );
 }
 
-/* ── Contact form → opens the visitor's email app, pre-filled ── */
+/* ── Contact form → emails Eitan from the page. Without the booking system's address it opens an email draft instead. ── */
 function initForm() {
   const form = document.querySelector<HTMLFormElement>('[data-contact-form]');
-  if (!form) return;
+  const done = document.querySelector<HTMLElement>('[data-form-sent]');
+  const problem = form?.querySelector<HTMLElement>('[data-form-fail]');
+  if (!form || !done || !problem) return;
+  const button = form.querySelector<HTMLButtonElement>('[type=submit]')!;
+  const label = button.querySelector<HTMLElement>('[data-send-label]')!;
+  const send = label.textContent;
+  let busy = false;
   const fail = (name: string, msg: string) => {
     const field = form.elements.namedItem(name) as HTMLInputElement;
     const wrap = field.closest('.field')!;
@@ -133,21 +139,65 @@ function initForm() {
     const err = wrap.querySelector('.field-error');
     if (err) err.textContent = '';
   });
-  form.addEventListener('submit', (e) => {
+  const setBusy = (on: boolean) => {
+    busy = on;
+    button.setAttribute('aria-disabled', String(on));
+    label.textContent = on ? form.dataset.sending! : send;
+  };
+  const showProblem = (text: string) => {
+    problem.querySelector('span')!.textContent = text;
+    problem.hidden = false;
+  };
+  document.querySelector('[data-form-again]')?.addEventListener('click', () => {
+    done.hidden = true;
+    form.hidden = false;
+    (form.elements.namedItem('message') as HTMLElement).focus();
+  });
+  form.addEventListener('submit', async (e) => {
     e.preventDefault();
+    if (busy) return;
+    problem.hidden = true;
     const data = new FormData(form);
     const name = String(data.get('name') || '').trim();
     const email = String(data.get('email') || '').trim();
     const message = String(data.get('message') || '').trim();
     let first: HTMLElement | null = null;
     // Be liberal in what we accept: name is optional, email only needs to look like one.
-    if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) first = fail('email', form.dataset.errEmail!);
-    if (!message) first = first ?? fail('message', form.dataset.errMessage!);
+    if (!email) first = fail('email', form.dataset.errNoEmail!);
+    else if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) first = fail('email', form.dataset.errEmail!);
+    if (!message) {
+      const field = fail('message', form.dataset.errMessage!);
+      first = first ?? field; // both are marked, the first one gets the cursor
+    }
     if (first) return first.focus();
+
+    if (form.dataset.api) {
+      setBusy(true);
+      try {
+        const r = await fetch(`${form.dataset.api}/api/public/contact`, {
+          method: 'POST',
+          credentials: 'omit',
+          headers: { 'content-type': 'application/json' },
+          body: JSON.stringify({ name, email, message, website: data.get('website'), lang: document.documentElement.lang }),
+          signal: AbortSignal.timeout(20_000),
+        });
+        if (r.ok) {
+          (form.elements.namedItem('message') as HTMLTextAreaElement).value = '';
+          form.hidden = true;
+          done.hidden = false;
+          done.focus({ preventScroll: true });
+          done.scrollIntoView({ block: 'nearest' });
+        } else if (r.status === 400) fail('email', form.dataset.errEmail!).focus();
+        else showProblem(r.status === 429 ? form.dataset.errTooMany! : form.dataset.errFailed!);
+      } catch {
+        showProblem(form.dataset.errFailed!); // offline, or no answer. What they wrote stays in the form.
+      }
+      return setBusy(false);
+    }
 
     const subject = `${form.dataset.subject} ${name || email || ''}`.trim();
     const body = `${message}\n\n— ${[name, email].filter(Boolean).join(' · ')}`;
-    toast(form.dataset.sending || '…');
+    toast(form.dataset.opening || '…');
     location.href = `mailto:${form.dataset.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
   });
 }

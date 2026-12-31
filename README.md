@@ -31,7 +31,7 @@ npm install
 npm run dev
 ```
 
-Then open the address it prints. Without a `PUBLIC_BOOKING_URL`, "Book a call" opens an email draft and the videos come from the saved copy in the repo.
+Then open the address it prints. Without a `PUBLIC_BOOKING_URL`, "Book a call" and the contact form open an email draft, and the videos come from the saved copy in the repo.
 
 ## Where things are
 

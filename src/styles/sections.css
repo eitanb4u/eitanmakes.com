@@ -629,6 +629,15 @@
 @keyframes shake { 20% { transform: translateX(-8px); } 40% { transform: translateX(7px); } 60% { transform: translateX(-4px); } 80% { transform: translateX(2px); } }
 .field-error { min-height: 0; font-size: 13px; color: #ff8a80; }
 .form .btn { width: 100%; margin-top: 4px; }
+.form .btn[aria-disabled='true'] { opacity: 0.6; cursor: default; }
+.form[hidden], .form-fail[hidden] { display: none; }
+.form-trap { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.form-fail { font-size: 14.5px; line-height: 1.5; color: #ff8a80; }
+.form-fail a { display: inline-block; padding: 4px 0; color: #fff; font-weight: 600; }
+.form-sent { align-content: center; justify-items: center; min-height: 320px; text-align: center; outline: none; color: rgb(245 245 247 / 0.75); }
+.form-sent-icon { display: grid; place-items: center; width: 56px; height: 56px; border-radius: 50%; background: #28c840; color: #fff; }
+.form-sent-title { font-size: 22px; font-weight: 700; color: #fff; }
+.form .btn[data-form-again] { width: auto; margin-top: 8px; }
 
 @media (max-width: 860px) {
   .contact-grid { grid-template-columns: 1fr; }

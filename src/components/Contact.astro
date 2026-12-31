@@ -42,11 +42,16 @@ const c = dict[lang].contact;
       <form
         class="form"
         data-contact-form
+        data-api={site.bookingUrl}
         data-email={site.email}
         data-subject={c.subjectPrefix}
         data-sending={c.sending}
+        data-opening={c.opening}
         data-err-email={c.errors.email}
+        data-err-no-email={c.errors.noEmail}
         data-err-message={c.errors.message}
+        data-err-failed={c.errors.failed}
+        data-err-too-many={c.errors.tooMany}
         novalidate
         data-reveal
         style="--d:2"
@@ -54,23 +59,32 @@ const c = dict[lang].contact;
         <p class="form-title">{c.or}</p>
         <div class="field">
           <label for="cf-name">{c.name}</label>
-          <input id="cf-name" name="name" type="text" autocomplete="name" />
+          <input id="cf-name" name="name" type="text" autocomplete="name" maxlength="80" />
         </div>
         <div class="field">
           <label for="cf-email">{c.email}</label>
-          <input id="cf-email" name="email" type="email" autocomplete="email" inputmode="email" dir="ltr" aria-describedby="cf-email-err" />
+          <input id="cf-email" name="email" type="email" autocomplete="email" inputmode="email" dir="ltr" maxlength="120" required aria-describedby="cf-email-err" />
           <p class="field-error" id="cf-email-err" aria-live="polite"></p>
         </div>
         <div class="field">
           <label for="cf-message">{c.message}</label>
-          <textarea id="cf-message" name="message" placeholder={c.messagePlaceholder} aria-describedby="cf-message-err"></textarea>
+          <textarea id="cf-message" name="message" maxlength="4000" required placeholder={c.messagePlaceholder} aria-describedby="cf-message-err"></textarea>
           <p class="field-error" id="cf-message-err" aria-live="polite"></p>
         </div>
+        {/* Hidden from people. Only bots fill it, and their messages are dropped. */}
+        <div class="form-trap" aria-hidden="true"><input name="website" type="text" tabindex="-1" autocomplete="off" /></div>
         <button class="btn btn-light btn-lg" type="submit">
-          {c.send}
+          <span data-send-label>{c.send}</span>
           <Icon name="arrow-right" size={18} class="icon-nudge flip-rtl" />
         </button>
+        <p class="form-fail" role="alert" data-form-fail hidden><span></span> <a class="ltr" href={`mailto:${site.email}`}>{site.email}</a></p>
       </form>
+      <div class="form form-sent" data-form-sent tabindex="-1" role="status" hidden>
+        <span class="form-sent-icon"><Icon name="check" size={26} /></span>
+        <p class="form-sent-title">{c.sent}</p>
+        <p>{c.sentMore}</p>
+        <button class="btn btn-ghost-dark btn-sm" type="button" data-form-again>{c.again}</button>
+      </div>
     </div>
   </div>
 </section>
